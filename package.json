@@ -1,16 +1,49 @@
 {
   "name": "uber-clone",
   "version": "1.0.0",
-  "description": "Full-stack Uber clone application",
+  "description": "Full-stack ride-sharing application with real-time features",
+  "main": "index.js",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix Backend\" \"npm run dev --prefix frontend\"",
+    "start": "npm run dev",
     "install-all": "npm install && npm install --prefix Backend && npm install --prefix frontend",
-    "start": "npm run dev"
+    "backend": "npm run dev --prefix Backend",
+    "frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:rebuild": "docker-compose up -d --build"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/uber-clone.git"
+  },
+  "keywords": [
+    "uber",
+    "clone",
+    "ride-sharing",
+    "react",
+    "nodejs",
+    "mongodb",
+    "socket.io",
+    "real-time",
+    "maps",
+    "express",
+    "jwt",
+    "authentication"
+  ],
+  "author": "ANUSHKA SINGH",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/YOUR-USERNAME/uber-clone/issues"
+  },
+  "homepage": "https://github.com/YOUR-USERNAME/uber-clone#readme",
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
-  "keywords": ["uber", "clone", "react", "nodejs", "mongodb"],
-  "author": "",
-  "license": "ISC"
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
 }

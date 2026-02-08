@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # MongoDB Service
+  mongodb:
+    image: mongo:latest
+    container_name: uber-clone-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: uber-clone
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - uber-clone-network
+
+  # Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: uber-clone-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DB_CONNECT=mongodb://admin:password123@mongodb:27017/uber-clone?authSource=admin
+      - JWT_SECRET=uber_clone_jwt_secret_key_2025_secure_random_string
+      - GOOGLE_MAPS_API=${GOOGLE_MAPS_API}
+      - PORT=3000
+    depends_on:
+      - mongodb
+    networks:
+      - uber-clone-network
+    volumes:
+      - ./Backend:/app
+      - /app/node_modules
+
+  # Frontend Service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: uber-clone-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_BASE_URL=http://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - uber-clone-network
+
+networks:
+  uber-clone-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
